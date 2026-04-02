@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/* Point72 palette — matched to their site */
+:root {
+  --p72-deepest:   #040E1C;
+  --p72-deep:      #071629;
+  --p72-navy:      #0B1F3A;
+  --p72-mid:       #0D1B2E;
+  --p72-panel:     #112240;
+  --p72-border:    #1A3456;
+  --p72-gold:      #C8973F;
+  --p72-gold-lt:   #E0B060;
+  --p72-text:      #E8EDF5;
+  --p72-muted:     #6B8BAA;
+  --p72-dim:       #3a5070;
+  --p72-green:     #2DD4A0;
+  --p72-red:       #F05252;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--p72-deepest);
+  color: var(--p72-text);
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Date inputs — get the calendar icon to match the dark theme */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.4) sepia(1) hue-rotate(175deg) saturate(0.4);
+  cursor: pointer;
+  opacity: 0.5;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 0.9;
+}
+
+/* Select arrow color */
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%233a5070' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  padding-right: 24px !important;
+}
+
+select option {
+  background-color: #0B1F3A;
+  color: #E8EDF5;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar       { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--p72-deepest); }
+::-webkit-scrollbar-thumb { background: #1A3456; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #C8973F55; }
